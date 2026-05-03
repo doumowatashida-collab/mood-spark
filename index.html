@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mood Spark</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="Mood Spark">
+      <section class="topbar" aria-label="アプリ概要">
+        <div>
+          <p class="eyebrow">Mood Spark</p>
+          <h1>今日の気分を、少し上向きに。</h1>
+        </div>
+        <button class="icon-button" id="resetToday" type="button" aria-label="今日の選択をリセット">
+          <span aria-hidden="true">↺</span>
+        </button>
+      </section>
+
+      <section class="panel hero-panel" id="homePanel">
+        <div class="energy-mark" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <figure class="quote-box home-quote">
+          <p class="mission-label">今日のことば</p>
+          <blockquote id="homeQuoteText"></blockquote>
+          <figcaption id="homeQuoteSource"></figcaption>
+        </figure>
+
+        <div class="section-heading">
+          <p>今の気分</p>
+          <h2>いちばん近いものを選んでください</h2>
+        </div>
+
+        <div class="mood-grid" id="moodGrid" aria-label="気分を選択"></div>
+
+        <section class="reflection-box" aria-label="1日の振り返りメモ">
+          <div class="section-heading">
+            <p>今日のメモ</p>
+            <h2>ひとことだけ残す</h2>
+          </div>
+          <textarea
+            id="diaryInput"
+            maxlength="180"
+            rows="4"
+            placeholder="今日よかったこと、気づいたこと、明日の自分に渡したいこと。"
+          ></textarea>
+          <div class="reflection-actions">
+            <p id="diaryStatus" aria-live="polite">180文字まで保存できます。</p>
+            <button class="secondary-button compact-button" id="saveDiary" type="button">保存</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel spark-panel is-hidden" id="sparkPanel" aria-live="polite">
+        <div class="spark-header">
+          <div>
+            <p class="eyebrow" id="selectedMoodLabel">Today's Spark</p>
+            <h2 id="sparkMessage">少しだけ、流れを変えよう。</h2>
+          </div>
+          <div class="spark-token" id="sparkToken" aria-hidden="true"></div>
+        </div>
+
+        <div class="mission-box">
+          <p class="mission-label">3分ミッション</p>
+          <p class="mission-text" id="missionText"></p>
+        </div>
+
+        <figure class="quote-box">
+          <p class="mission-label">今日のことば</p>
+          <blockquote id="quoteText"></blockquote>
+          <figcaption id="quoteSource"></figcaption>
+        </figure>
+
+        <div class="action-row">
+          <button class="secondary-button" id="changeSpark" type="button">別の提案</button>
+          <button class="primary-button" id="completeMission" type="button">完了する</button>
+        </div>
+      </section>
+
+      <section class="panel complete-panel is-hidden" id="completePanel" aria-live="polite">
+        <div class="completion-bloom" aria-hidden="true"></div>
+        <p class="eyebrow">Saved</p>
+        <h2>今日のスパークを保存しました</h2>
+        <p class="complete-copy" id="completeCopy"></p>
+        <button class="primary-button" id="backHome" type="button">ホームへ</button>
+      </section>
+
+      <section class="history-section" aria-label="履歴">
+        <div class="calendar-head">
+          <div class="section-heading">
+            <p>カレンダー</p>
+            <h2 id="calendarTitle">今月の色</h2>
+          </div>
+          <div class="calendar-controls" aria-label="月を切り替え">
+            <button class="icon-button small-icon-button" id="prevMonth" type="button" aria-label="前の月">
+              <span aria-hidden="true">‹</span>
+            </button>
+            <button class="icon-button small-icon-button" id="nextMonth" type="button" aria-label="次の月">
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+        </div>
+        <div class="calendar-grid" id="calendarGrid" aria-label="気分の色カレンダー"></div>
+        <article class="calendar-detail" id="calendarDetail" aria-live="polite">
+          <p class="calendar-detail-date">日付を選ぶと、メモを確認できます。</p>
+        </article>
+
+        <div class="section-heading">
+          <p>履歴</p>
+          <h2>最近のスパーク</h2>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
